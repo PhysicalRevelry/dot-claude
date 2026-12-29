@@ -1,0 +1,15 @@
+{
+  "name": "physicalrevelry-dot-claude",
+  "description": "Kristin Newman's Claude Code skills for an AI-assisted delivery workflow with human sign-off gates.",
+  "owner": {
+    "name": "Kristin Newman",
+    "url": "https://github.com/PhysicalRevelry"
+  },
+  "plugins": [
+    {
+      "name": "delivery-workflow",
+      "source": "./",
+      "description": "Per-ticket delivery checklist with human sign-off gates, pre-PR review, comment audit, Flutter hooks audit, and release automation."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+#!/bin/sh
+# Blocks a commit that would publish private names or files.
+#
+# Words come from .githooks/blocked-words.local (git-ignored, one regex per line,
+# lines starting with # are skipped). Keep employer names, coworker handles, and
+# internal ticket prefixes there, so the list itself is never committed.
+#
+# Enable once per clone:  git config core.hooksPath .githooks
+
+fail=0
+
+# 1. Never commit a personal reference file.
+if git diff --cached --name-only | grep -q 'REFERENCE\.local\.md$'; then
+  echo "pre-commit: REFERENCE.local.md is staged. It quotes real reviewers; unstage it." >&2
+  fail=1
+fi
+
+# 2. Check staged additions against the local word list.
+list="$(git rev-parse --show-toplevel)/.githooks/blocked-words.local"
+if [ -f "$list" ]; then
+  pattern=$(grep -v '^[[:space:]]*#' "$list" | grep -v '^[[:space:]]*$' | paste -sd'|' -)
+  if [ -n "$pattern" ]; then
+    hits=$(git diff --cached -U0 --no-color -- . ':(exclude).githooks/*' \
+      | grep '^+' | grep -v '^+++' | grep -inE "$pattern")
+    if [ -n "$hits" ]; then
+      echo "pre-commit: staged changes contain blocked words:" >&2
+      echo "$hits" >&2
+      fail=1
+    fi
+  fi
+else
+  echo "pre-commit: no .githooks/blocked-words.local found; word check skipped." >&2
+fi
+
+exit $fail

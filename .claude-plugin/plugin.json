@@ -1,0 +1,13 @@
+{
+  "name": "delivery-workflow",
+  "version": "1.0.0",
+  "description": "An AI-assisted delivery workflow for Claude Code: per-ticket checklist with human sign-off gates, pre-PR review, comment accuracy audit, Flutter hooks audit, and release automation.",
+  "author": {
+    "name": "Kristin Newman",
+    "url": "https://github.com/PhysicalRevelry"
+  },
+  "homepage": "https://github.com/PhysicalRevelry/dot-claude",
+  "repository": "https://github.com/PhysicalRevelry/dot-claude",
+  "license": "MIT",
+  "keywords": ["workflow", "code-review", "pull-requests", "linear", "flutter", "release"]
+}

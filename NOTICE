@@ -1,0 +1,11 @@
+Credits
+
+The `phased-build` and `expert-review` commands are the work of savaki,
+published at https://github.com/savaki/dot-claude. They are not included in
+this repository. The files in `overlays/` contain only my additions to those
+commands (the Writing Style sections, the HTML plan report, and frontmatter).
+The MIT license in this repository covers those additions, not savaki's
+original commands.
+
+The ticket-flow skill runs my local versions of those two commands
+(`phased-build-local` and `expert-review-local`). See overlays/README.md.

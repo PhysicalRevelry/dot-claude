@@ -1,0 +1,9 @@
+# Personal pattern reference built by /finalize-for-pr build-reference.
+# It quotes real reviewers. Never commit it.
+REFERENCE.local.md
+**/REFERENCE.local.md
+
+# Local word list for the pre-commit guard (names you must never publish).
+.githooks/blocked-words.local
+
+.DS_Store
